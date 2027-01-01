@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماي كايت | mykite67.com - طائرات ورقية عالية الارتفاع</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي والتنقل بين الصفحات الثلاث -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <button type="button" data-tab="home" class="js-nav-trigger flex items-center gap-2.5 text-right focus:outline-none">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold text-lg">MK</span>
+        <div>
+          <div class="font-extrabold text-lg text-slate-900 leading-tight">ماي كايت | mykite67.com</div>
+          <div class="text-xs text-slate-500">دفعة محدودة: 25 طائرة • ارتفاع +100 متر</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2 sm:gap-3" aria-label="التنقل الرئيسي">
+        <button type="button" data-tab="home" data-nav-btn="home" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 text-white transition">
+          1. الرئيسية
+        </button>
+        <button type="button" data-tab="kites" data-nav-btn="kites" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          2. الطائرات
+        </button>
+        <button type="button" data-tab="checkout" data-nav-btn="checkout" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <span>3. إتمام الطلب</span>
+          <span id="cart-badge" class="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">1</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- ==================== الصفحة 1: الرئيسية ==================== -->
+    <section id="panel-home" class="tab-panel is-visible">
+      <div class="bg-gradient-to-br from-sky-700 via-sky-600 to-cyan-600 text-white rounded-3xl p-6 sm:p-10 shadow-lg mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-4">
+            إصدار تجريبي منزلي — متوفر 25 طائرة فقط
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+            اصنعها بنفسك.. وحلّق بها لأكثر من 100 متر!
+          </h1>
+          <p class="text-sky-50 text-base sm:text-lg leading-relaxed mb-6">
+            طائرات ورقية مصممة يدوياً من <strong>الخشب والحبال والبلاستيك المتين</strong>، مخصصة للأطفال واليافعين من عمر <strong>5 إلى 15 سنة</strong>، متوفرة جاهزة للطيران أو مفككة للتركيب والاستكشاف.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-tab="kites" class="js-nav-trigger bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow transition">
+              استعرض الطائرات (73 درهم)
+            </button>
+            <button type="button" data-tab="checkout" class="js-nav-trigger bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3.5 rounded-xl border border-white/30 transition">
+              الانتقال مباشرة لنموذج الطلب
+            </button>
+          </div>
+        </div>
+
+        <!-- صورة مبدئية مدمجة للبطل (SVG) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4">
+            <svg viewBox="0 0 400 260" class="w-full h-auto rounded-xl bg-sky-900/40" role="img" aria-label="رسم مبدئي لطائرة ورقية تحلق عالياً">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.85"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="260" rx="14" fill="url(#skyGrad)"/>
+              <circle cx="330" cy="52" r="24" fill="#fde047" opacity="0.9"/>
+              <path d="M40 220 Q160 140 250 75" stroke="#f8fafc" stroke-width="2" stroke-dasharray="5,4" fill="none"/>
+              <polygon points="250,45 290,82 250,122 210,82" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="250" y1="45" x2="250" y2="122" stroke="#78350f" stroke-width="2"/>
+              <line x1="210" y1="82" x2="290" y2="82" stroke="#78350f" stroke-width="2"/>
+              <path d="M250 122 Q235 155 255 185" stroke="#fbbf24" stroke-width="3" fill="none"/>
+              <text x="20" y="34" fill="#ffffff" font-size="13" font-weight="bold">ارتفاع +100 متر • عمر 5–15 سنة</text>
+              <text x="20" y="244" fill="#bae6fd" font-size="11">صورة مبدئية — قابلة للاستبدال بصورك الحقيقية</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- المزايا الأربع -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-sky-600 font-extrabold text-xl mb-1">+100 متر</div>
+          <h2 class="font-bold text-slate-900 mb-1">تحليق مرتفع ومستقر</h2>
+          <p class="text-sm text-slate-600">مناسبة للوصول إلى ارتفاع 100 متر وأكثر في الأماكن المفتوحة والرياح المناسبة.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-600 font-extrabold text-xl mb-1">5 – 15 سنة</div>
+          <h2 class="font-bold text-slate-900 mb-1">فئة عمرية مناسبة</h2>
+          <p class="text-sm text-slate-600">تصميم ووزن مدروس ليناسب الأطفال واليافعين بأمان وسهولة تحكم.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-amber-600 font-extrabold text-xl mb-1">تركيب عملي</div>
+          <h2 class="font-bold text-slate-900 mb-1">جاهزة أو مفككة (DIY)</h2>
+          <p class="text-sm text-slate-600">يمكن للأولاد تركيب القطع الخشبية والبلاستيكية والحبال وإدارتها بأنفسهم.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-indigo-600 font-extrabold text-xl mb-1">خامات عملية</div>
+          <h2 class="font-bold text-slate-900 mb-1">خشب وحبال وبلاستيك</h2>
+          <p class="text-sm text-slate-600">توازن عملي بين خفة الوزن، سهولة الصيانة، والقدرة على التحليق العالي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 2: الطائرات ==================== -->
+    <section id="panel-kites" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">تشكيلة طائرات ماي كايت</h1>
+          <p class="text-slate-600 text-sm sm:text-base">السعر الموحد للطائرة: <strong>73 درهم إماراتي</strong> • الفئة العمرية: 5 – 15 سنة • ارتفاع +100 متر</p>
+        </div>
+        <div class="text-xs sm:text-sm font-bold bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-lg">
+          الدفعة التجريبية: 25 طائرة
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- المنتج 1: جاهزة -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-tr from-sky-100 to-cyan-50 p-4 border-b border-slate-100">
+              <svg viewBox="0 0 360 170" class="w-full h-40" role="img" aria-label="صورة مبدئية للطائرة الجاهزة">
+                <rect width="360" height="170" rx="12" fill="#e0f2fe"/>
+                <polygon points="180,22 222,72 180,124 138,72" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+                <line x1="180" y1="22" x2="180" y2="124" stroke="#ffffff" stroke-width="2"/>
+                <line x1="138" y1="72" x2="222" y2="72" stroke="#ffffff" stroke-width="2"/>
+                <path d="M180 124 Q168 144 185 160" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+                <text x="14" y="22" fill="#0369a1" font-size="11" font-weight="bold">صورة مبدئية — جاهزة للطيران</text>
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xl font-extrabold text-slate-900">طائرة جاهزة للإطلاق</h2>
+                <span class="text-lg font-extrabold text-sky-700">73 درهم</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                مجمّعة وجاهزة للانطلاق مباشرة مع الحبل المناسب للارتفاعات التي تصل إلى 100 متر وأكثر، مصنوعة من الخشب والبلاستيك المتين.
+              </p>
+              <ul class="text-sm text-slate-700 space-y-1.5 mb-5">
+                <li>• مناسبة للأعمار من 5 إلى 15 سنة.</li>
+                <li>• جاهزة للتشغيل والإدارة الفورية.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <div class="flex items-center gap-3">
+              <label for="qty-ready" class="text-sm font-bold text-slate-700">الكمية:</label>
+              <input id="qty-ready" type="number" min="1" max="25" value="1" class="w-20 px-3 py-2 border border-slate-300 rounded-lg text-center font-bold" />
+              <button type="button" onclick="selectProduct('طائرة ماي كايت الجاهزة للطيران', 73, 'qty-ready')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl transition">
+                اختيار وإتمام الطلب
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- المنتج 2: مفككة للتركيب -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-tr from-amber-100 to-orange-50 p-4 border-b border-slate-100">
+              <svg viewBox="0 0 360 170" class="w-full h-40" role="img" aria-label="صورة مبدئية للقطع المفككة للتركيب">
+                <rect width="360" height="170" rx="12" fill="#fef3c7"/>
+                <line x1="50" y1="55" x2="155" y2="55" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+                <line x1="102" y1="30" x2="102" y2="120" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="210,45 275,75 210,108" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                <circle cx="310" cy="115" r="22" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <circle cx="310" cy="115" r="8" fill="#fef3c7"/>
+                <text x="14" y="22" fill="#92400e" font-size="11" font-weight="bold">صورة مبدئية — قطع خشب وبلاستيك وحبال (DIY)</text>
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xl font-extrabold text-slate-900">طائرة مفككة للتركيب والإدارة</h2>
+                <span class="text-lg font-extrabold text-sky-700">73 درهم</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                تصل على شكل قطع خشبية وبلاستيكية وحبال ليقوم الولد بتركيبها بنفسه ثم إطلاقها وإدارتها في الجو حتى ارتفاع 100 متر وأكثر.
+              </p>
+              <ul class="text-sm text-slate-700 space-y-1.5 mb-5">
+                <li>• تنمي مهارات التركيب وحل المشكلات (5 – 15 سنة).</li>
+                <li>• تجربة ممتعة بين البناء اليدوي والطيران الحقيقي.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <div class="flex items-center gap-3">
+              <label for="qty-diy" class="text-sm font-bold text-slate-700">الكمية:</label>
+              <input id="qty-diy" type="number" min="1" max="25" value="1" class="w-20 px-3 py-2 border border-slate-300 rounded-lg text-center font-bold" />
+              <button type="button" onclick="selectProduct('طائرة ماي كايت المفككة للتركيب (DIY)', 73, 'qty-diy')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl transition">
+                اختيار وإتمام الطلب
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 3: إتمام الطلب والتحويل لواتساب ==================== -->
+    <section id="panel-checkout" class="tab-panel">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">نموذج إتمام الطلب والتحويل لواتساب</h1>
+          <p class="text-sm text-slate-600 mt-1">
+            أدخل بيانات الطلب، وسيتم تجهيز رسالة منظمة وتحويلك مباشرة إلى واتساب.
+          </p>
+        </div>
+
+        <form id="order-form" class="space-y-5">
+          <!-- نوع الطائرة والكمية -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div class="sm:col-span-2">
+              <label for="product-select" class="block text-sm font-bold text-slate-800 mb-1.5">نوع الطائرة المختار</label>
+              <select id="product-select" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-semibold">
+                <option value="طائرة ماي كايت الجاهزة للطيران" data-price="73">طائرة ماي كايت الجاهزة للطيران (73 درهم)</option>
+                <option value="طائرة ماي كايت المفككة للتركيب (DIY)" data-price="73">طائرة ماي كايت المفككة للتركيب (DIY) (73 درهم)</option>
+              </select>
+            </div>
+            <div>
+              <label for="order-qty" class="block text-sm font-bold text-slate-800 mb-1.5">الكمية</label>
+              <input id="order-qty" type="number" min="1" max="25" value="1" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-center" required />
+            </div>
+          </div>
+
+          <!-- بيانات العميل والعنوان -->
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label for="customer-name" class="block text-sm font-bold text-slate-800 mb-1.5">الاسم الكامل *</label>
+              <input id="customer-name" type="text" placeholder="مثال: أسامة أبو شيخ" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="customer-city" class="block text-sm font-bold text-slate-800 mb-1.5">المدينة / المنطقة *</label>
+              <input id="customer-city" type="text" placeholder="مثال: الشارقة - المجاز" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+            <div>
+              <label for="customer-address" class="block text-sm font-bold text-slate-800 mb-1.5">العنوان التفصيلي *</label>
+              <input id="customer-address" type="text" placeholder="الشارع، البناية، أو تفاصيل التسليم" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+          </div>
+
+          <!-- طريقة الدفع -->
+          <div>
+            <label for="payment-method" class="block text-sm font-bold text-slate-800 mb-1.5">طريقة الدفع المفضلة</label>
+            <select id="payment-method" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold">
+              <option value="الدفع عند الاستلام / التنسيق المباشر">الدفع عند الاستلام / التنسيق المباشر</option>
+              <option value="تحويل بنكي شخصي">تحويل بنكي شخصي</option>
+              <option value="دفع عبر PayPal">دفع عبر PayPal</option>
+            </select>
+          </div>
+
+          <!-- ملخص الإجمالي -->
+          <div class="flex items-center justify-between bg-slate-900 text-white px-5 py-4 rounded-2xl">
+            <span class="font-bold text-base">الإجمالي المستحق (73 درهم للطائرة):</span>
+            <span id="total-price" class="text-xl font-extrabold text-amber-400">73 درهم</span>
+          </div>
+
+          <!-- أزرار الإرسال والتحويل لواتساب -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow transition">
+              إرسال الطلب والتحويل إلى واتساب
+            </button>
+            <button type="button" id="copy-order-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-5 rounded-xl border border-slate-300 transition">
+              نسخ نص الطلب
+            </button>
+          </div>
+          <p id="copy-feedback" class="text-xs text-emerald-700 font-bold hidden">تم نسخ تفاصيل الطلب إلى الحافظة.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs sm:text-sm text-slate-500">
+    ماي كايت | mykite67.com — مشروع طائرات ورقية يدوية (5 – 15 سنة) • ارتفاع +100 متر
+  </footer>
+
+  <script>
+    // ضع رقم الواتساب بصيغة دولية بدون أصفار بادئة أو علامة + (مثال: 971500000000)
+    const WHATSAPP_NUMBER = "971569324613";
+
+    function switchTab(targetTab) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function (panel) {
+        panel.classList.remove('is-visible');
+      });
+
+      const activePanel = document.getElementById('panel-' + targetTab);
+      if (activePanel) {
+        activePanel.classList.add('is-visible');
+      }
+
+      const navButtons = document.querySelectorAll('[data-nav-btn]');
+      navButtons.forEach(function (btn) {
+        const isCurrent = btn.getAttribute('data-nav-btn') === targetTab;
+        if (isCurrent) {
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+          btn.classList.add('bg-sky-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-sky-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        }
+      });
+
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
+    }
+
+    function selectProduct(productName, price, qtyInputId) {
+      const qtyInput = document.getElementById(qtyInputId);
+      const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : '1', 10) || 1);
+      const selectEl = document.getElementById('product-select');
+
+      if (selectEl) {
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === productName) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      const orderQtyEl = document.getElementById('order-qty');
+      if (orderQtyEl) {
+        orderQtyEl.value = qty;
+      }
+
+      updateTotal();
+      switchTab('checkout');
+    }
+
+    function updateTotal() {
+      const selectEl = document.getElementById('product-select');
+      const qtyEl = document.getElementById('order-qty');
+      const badgeEl = document.getElementById('cart-badge');
+      const totalEl = document.getElementById('total-price');
+
+      const unitPrice = selectEl
+        ? (parseInt(selectEl.options[selectEl.selectedIndex].getAttribute('data-price'), 10) || 73)
+        : 73;
+      const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : '1', 10) || 1);
+
+      if (badgeEl) badgeEl.textContent = qty;
+      if (totalEl) totalEl.textContent = (unitPrice * qty) + " درهم";
+    }
+
+    function buildOrderMessage() {
+      const product = document.getElementById('product-select').value;
+      const qty = Math.max(1, parseInt(document.getElementById('order-qty').value, 10) || 1);
+      const total = qty * 73;
+      const name = document.getElementById('customer-name').value.trim();
+      const city = document.getElementById('customer-city').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const payment = document.getElementById('payment-method').value;
+
+      return (
+        "مرحباً، أود طلب طائرة من *ماي كايت (mykite67.com)*:\n" +
+        "• النوع: " + product + "\n" +
+        "• الكمية: " + qty + "\n" +
+        "• الإجمالي: " + total + " درهم\n" +
+        "• الاسم: " + name + "\n" +
+        "• المدينة/المنطقة: " + city + "\n" +
+        "• العنوان: " + address + "\n" +
+        "• طريقة الدفع: " + payment + "\n"
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.js-nav-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const tab = trigger.getAttribute('data-tab');
+          if (tab) {
+            switchTab(tab);
+          }
+        });
+      });
+
+      const productSelect = document.getElementById('product-select');
+      const orderQty = document.getElementById('order-qty');
+      if (productSelect) productSelect.addEventListener('change', updateTotal);
+      if (orderQty) orderQty.addEventListener('input', updateTotal);
+
+      const orderForm = document.getElementById('order-form');
+      if (orderForm) {
+        orderForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const message = buildOrderMessage();
+          const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-order-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const message = buildOrderMessage();
+          const feedback = document.getElementById('copy-feedback');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(message).then(function () {
+              if (feedback) {
+                feedback.classList.remove('hidden');
+                setTimeout(function () { feedback.classList.add('hidden'); }, 3000);
+              }
+            });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
