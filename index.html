@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ماي كايت | mykite67.com</title>
+  <title>ماي كايت | mykite67.com - طائرات ورقية عالية الارتفاع</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,937 +14,472 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    .page-view {
+    .tab-panel {
       display: none;
     }
-    .page-view.is-active {
+    .tab-panel.is-visible {
       display: block;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي والتنقل بين الصفحات -->
+  <!-- الشريط العلوي والتنقل بين الصفحات الثلاث -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <button type="button" onclick="openPage('home')" class="flex items-center gap-2.5 text-right focus:outline-none">
-        <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center text-lg">MK</span>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <button type="button" data-tab="home" class="js-nav-trigger flex items-center gap-2.5 text-right focus:outline-none">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold text-lg">MK</span>
         <div>
           <div class="font-extrabold text-lg text-slate-900 leading-tight">ماي كايت | mykite67.com</div>
-          <div id="header-meta" class="text-xs text-slate-500">ارتفاع +100 متر • الأعمار 5 – 15 سنة • التسليم: يومين</div>
+          <div class="text-xs text-slate-500">دفعة محدودة: 25 طائرة • ارتفاع +100 متر</div>
         </div>
       </button>
 
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button type="button" data-page-btn="home" onclick="openPage('home')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white">
-          الرئيسية
+      <nav class="flex items-center gap-2 sm:gap-3" aria-label="التنقل الرئيسي">
+        <button type="button" data-tab="home" data-nav-btn="home" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 text-white transition">
+          1. الرئيسية
         </button>
-        <button type="button" data-page-btn="catalog" onclick="openPage('catalog')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-          الأنواع والوسائط
+        <button type="button" data-tab="kites" data-nav-btn="kites" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          2. الطائرات
         </button>
-        <button type="button" data-page-btn="order" onclick="openPage('order')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1">
-          <span>إتمام الطلب</span>
-          <span id="nav-qty-badge" class="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">1</span>
-        </button>
-        <button type="button" data-page-btn="owner" onclick="openPage('owner')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800">
-          صفحة المالك
+        <button type="button" data-tab="checkout" data-nav-btn="checkout" class="js-nav-trigger px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <span>3. إتمام الطلب</span>
+          <span id="cart-badge" class="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">1</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 px-4">
-    <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="owner-login-title">
-      <h2 id="owner-login-title" class="mb-1 text-xl font-extrabold text-slate-900">دخول صفحة المالك</h2>
-      <p class="mb-5 text-xs text-slate-600">أدخل اسم المستخدم وكلمة المرور المخصصة للإدارة.</p>
-      <form id="owner-login-form" class="space-y-3">
-        <div>
-          <label for="owner-login-user" class="mb-1 block text-xs font-bold text-slate-700">اسم المستخدم</label>
-          <input id="owner-login-user" type="text" autocomplete="username" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" required />
-        </div>
-        <div>
-          <label for="owner-login-password" class="mb-1 block text-xs font-bold text-slate-700">كلمة المرور</label>
-          <input id="owner-login-password" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" required />
-        </div>
-        <p id="owner-login-error" class="hidden text-xs font-bold text-rose-700">اسم المستخدم أو كلمة المرور غير صحيحة.</p>
-        <div class="flex gap-2 pt-1">
-          <button type="submit" class="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-extrabold text-white">تسجيل الدخول</button>
-          <button type="button" onclick="closeOwnerLogin()" class="rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-700">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
 
     <!-- ==================== الصفحة 1: الرئيسية ==================== -->
-    <section id="page-home" class="page-view is-active space-y-8">
-
-      <!-- بانر العرض للمشترين والترحيب -->
-      <div class="bg-gradient-to-br from-sky-700 via-sky-600 to-cyan-600 text-white rounded-3xl p-6 sm:p-9 shadow-lg">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span id="home-delivery-pill" class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">
-            مدة التسليم: يومين
+    <section id="panel-home" class="tab-panel is-visible">
+      <div class="bg-gradient-to-br from-sky-700 via-sky-600 to-cyan-600 text-white rounded-3xl p-6 sm:p-10 shadow-lg mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-4">
+            إصدار تجريبي منزلي — متوفر 25 طائرة فقط
           </span>
-          <span id="home-offer-pill" class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full">
-            عرض خاص لأول 10 مشترين: خصم 15% + عبارة مجانية على الطائرة
-          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+            اصنعها بنفسك.. وحلّق بها لأكثر من 100 متر!
+          </h1>
+          <p class="text-sky-50 text-base sm:text-lg leading-relaxed mb-6">
+            طائرات ورقية مصممة يدوياً من <strong>الخشب والحبال والبلاستيك المتين</strong>، مخصصة للأطفال واليافعين من عمر <strong>5 إلى 15 سنة</strong>، متوفرة جاهزة للطيران أو مفككة للتركيب والاستكشاف.
+          </p>
+          <div class="inline-flex items-center gap-2 bg-white/15 border border-white/30 text-white text-sm font-bold px-4 py-2 rounded-xl mb-6">
+            <span>مدة التسليم:</span>
+            <span>يومين</span>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-tab="kites" class="js-nav-trigger bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow transition">
+              استعرض الطائرات (73 درهم)
+            </button>
+            <button type="button" data-tab="checkout" class="js-nav-trigger bg-white hover:bg-sky-50 text-sky-800 font-extrabold px-6 py-3.5 rounded-xl shadow transition">
+              ابدأ الطلب الآن
+            </button>
+          </div>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
-          طائرات ماي كايت — تحليق حتى +100 متر للأطفال واليافعين (5 – 15 سنة)
-        </h1>
-        <p id="home-offer-details" class="text-sky-50 text-sm sm:text-base max-w-3xl leading-relaxed mb-5">
-          سعر الوحدة الحالي: <strong id="home-price-text">73</strong> درهم. اختر نوع الطائرة مباشرة من الأزرار أدناه أو خصّص طلبك بعبارة أو صورة خاصة مع التسليم خلال يومين.
-        </p>
-
-        <!-- أزرار متابعة صفحات السوشال ميديا -->
-        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/20">
-          <span class="text-xs font-bold text-sky-100 ml-1">متابعة صفحاتنا:</span>
-          <a id="social-btn-facebook" href="https://facebook.com" target="_blank" rel="noopener" class="bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-            متابعة فيسبوك
-          </a>
-          <a id="social-btn-instagram" href="https://instagram.com" target="_blank" rel="noopener" class="bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-            متابعة إنستغرام
-          </a>
-          <a id="social-btn-snapchat" href="https://snapchat.com" target="_blank" rel="noopener" class="bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-            متابعة سناب شات
-          </a>
-          <a id="social-btn-tiktok" href="https://tiktok.com" target="_blank" rel="noopener" class="bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-            متابعة تيك توك
-          </a>
+        <!-- صورة مبدئية مدمجة للبطل (SVG) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4">
+            <svg viewBox="0 0 400 260" class="w-full h-auto rounded-xl bg-sky-900/40" role="img" aria-label="رسم مبدئي لطائرة ورقية تحلق عالياً">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.85"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="260" rx="14" fill="url(#skyGrad)"/>
+              <circle cx="330" cy="52" r="24" fill="#fde047" opacity="0.9"/>
+              <path d="M40 220 Q160 140 250 75" stroke="#f8fafc" stroke-width="2" stroke-dasharray="5,4" fill="none"/>
+              <polygon points="250,45 290,82 250,122 210,82" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="250" y1="45" x2="250" y2="122" stroke="#78350f" stroke-width="2"/>
+              <line x1="210" y1="82" x2="290" y2="82" stroke="#78350f" stroke-width="2"/>
+              <path d="M250 122 Q235 155 255 185" stroke="#fbbf24" stroke-width="3" fill="none"/>
+              <text x="20" y="34" fill="#ffffff" font-size="13" font-weight="bold">ارتفاع +100 متر • عمر 5–15 سنة</text>
+              <text x="20" y="244" fill="#bae6fd" font-size="11">صورة مبدئية — قابلة للاستبدال بصورك الحقيقية</text>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <!-- قسم تحديد أنواع الطائرات (حتى 7 أنواع) وأزرار التحكم السريعة في الرئيسية -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <!-- المزايا الأربع -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-sky-600 font-extrabold text-xl mb-1">+100 متر</div>
+          <h2 class="font-bold text-slate-900 mb-1">تحليق مرتفع ومستقر</h2>
+          <p class="text-sm text-slate-600">مناسبة للوصول إلى ارتفاع 100 متر وأكثر في الأماكن المفتوحة والرياح المناسبة.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-600 font-extrabold text-xl mb-1">5 – 15 سنة</div>
+          <h2 class="font-bold text-slate-900 mb-1">فئة عمرية مناسبة</h2>
+          <p class="text-sm text-slate-600">تصميم ووزن مدروس ليناسب الأطفال واليافعين بأمان وسهولة تحكم.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-amber-600 font-extrabold text-xl mb-1">تركيب عملي</div>
+          <h2 class="font-bold text-slate-900 mb-1">جاهزة أو مفككة (DIY)</h2>
+          <p class="text-sm text-slate-600">يمكن للأولاد تركيب القطع الخشبية والبلاستيكية والحبال وإدارتها بأنفسهم.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-indigo-600 font-extrabold text-xl mb-1">خامات عملية</div>
+          <h2 class="font-bold text-slate-900 mb-1">خشب وحبال وبلاستيك</h2>
+          <p class="text-sm text-slate-600">توازن عملي بين خفة الوزن، سهولة الصيانة، والقدرة على التحليق العالي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 2: الطائرات ==================== -->
+    <section id="panel-kites" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">تشكيلة طائرات ماي كايت</h1>
+          <p class="text-slate-600 text-sm sm:text-base">السعر الموحد للطائرة: <strong>73 درهم إماراتي</strong> • الفئة العمرية: 5 – 15 سنة • ارتفاع +100 متر</p>
+        </div>
+        <div class="text-xs sm:text-sm font-bold bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-lg">
+          الدفعة التجريبية: 25 طائرة
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- المنتج 1: جاهزة -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">تحديد نوع الطائرة والطلب السريع</h2>
-            <p class="text-xs sm:text-sm text-slate-600">
-              الأنواع النشطة حالياً: <strong id="active-types-count">0</strong> من أصل <strong>7</strong> أنواع كحد أقصى.
-            </p>
+            <div class="bg-gradient-to-tr from-sky-100 to-cyan-50 p-4 border-b border-slate-100">
+              <svg viewBox="0 0 360 170" class="w-full h-40" role="img" aria-label="صورة مبدئية للطائرة الجاهزة">
+                <rect width="360" height="170" rx="12" fill="#e0f2fe"/>
+                <polygon points="180,22 222,72 180,124 138,72" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+                <line x1="180" y1="22" x2="180" y2="124" stroke="#ffffff" stroke-width="2"/>
+                <line x1="138" y1="72" x2="222" y2="72" stroke="#ffffff" stroke-width="2"/>
+                <path d="M180 124 Q168 144 185 160" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+                <text x="14" y="22" fill="#0369a1" font-size="11" font-weight="bold">صورة مبدئية — جاهزة للطيران</text>
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xl font-extrabold text-slate-900">طائرة جاهزة للإطلاق</h2>
+                <span class="text-lg font-extrabold text-sky-700">73 درهم</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                مجمّعة وجاهزة للانطلاق مباشرة مع الحبل المناسب للارتفاعات التي تصل إلى 100 متر وأكثر، مصنوعة من الخشب والبلاستيك المتين.
+              </p>
+              <ul class="text-sm text-slate-700 space-y-1.5 mb-5">
+                <li>• مناسبة للأعمار من 5 إلى 15 سنة.</li>
+                <li>• جاهزة للتشغيل والإدارة الفورية.</li>
+              </ul>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="openPage('order')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl">
-              الانتقال إلى نموذج الطلب
-            </button>
-            <button type="button" onclick="openPage('owner')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl">
-              إدارة الأنواع والسعر والعرض
-            </button>
+          <div class="px-6 pb-6">
+            <div class="flex items-center gap-3">
+              <label for="qty-ready" class="text-sm font-bold text-slate-700">الكمية:</label>
+              <input id="qty-ready" type="number" min="1" max="25" value="1" class="w-20 px-3 py-2 border border-slate-300 rounded-lg text-center font-bold" />
+              <button type="button" onclick="selectProduct('طائرة ماي كايت الجاهزة للطيران', 73, 'qty-ready')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl transition">
+                اختيار وإتمام الطلب
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- أزرار تحديد سريعة لأنواع الطائرات -->
-        <div id="home-quick-type-buttons" class="flex flex-wrap gap-2"></div>
-
-        <!-- بطاقات أنواع الطائرات في الصفحة الرئيسية -->
-        <div id="home-types-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-
-      <!-- معاينة سريعة للصور وفيديوهات السوشال ميديا في الرئيسية -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-xl font-extrabold text-slate-900">صور وفيديوهات السوشال ميديا</h2>
-          <button type="button" onclick="openPage('catalog')" class="text-xs sm:text-sm font-bold text-sky-700 hover:underline">
-            عرض الكل
-          </button>
+        <!-- المنتج 2: مفككة للتركيب -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-tr from-amber-100 to-orange-50 p-4 border-b border-slate-100">
+              <svg viewBox="0 0 360 170" class="w-full h-40" role="img" aria-label="صورة مبدئية للقطع المفككة للتركيب">
+                <rect width="360" height="170" rx="12" fill="#fef3c7"/>
+                <line x1="50" y1="55" x2="155" y2="55" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+                <line x1="102" y1="30" x2="102" y2="120" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="210,45 275,75 210,108" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                <circle cx="310" cy="115" r="22" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <circle cx="310" cy="115" r="8" fill="#fef3c7"/>
+                <text x="14" y="22" fill="#92400e" font-size="11" font-weight="bold">صورة مبدئية — قطع خشب وبلاستيك وحبال (DIY)</text>
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xl font-extrabold text-slate-900">طائرة مفككة للتركيب والإدارة</h2>
+                <span class="text-lg font-extrabold text-sky-700">73 درهم</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                تصل على شكل قطع خشبية وبلاستيكية وحبال ليقوم الولد بتركيبها بنفسه ثم إطلاقها وإدارتها في الجو حتى ارتفاع 100 متر وأكثر.
+              </p>
+              <ul class="text-sm text-slate-700 space-y-1.5 mb-5">
+                <li>• تنمي مهارات التركيب وحل المشكلات (5 – 15 سنة).</li>
+                <li>• تجربة ممتعة بين البناء اليدوي والطيران الحقيقي.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <div class="flex items-center gap-3">
+              <label for="qty-diy" class="text-sm font-bold text-slate-700">الكمية:</label>
+              <input id="qty-diy" type="number" min="1" max="25" value="1" class="w-20 px-3 py-2 border border-slate-300 rounded-lg text-center font-bold" />
+              <button type="button" onclick="selectProduct('طائرة ماي كايت المفككة للتركيب (DIY)', 73, 'qty-diy')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl transition">
+                اختيار وإتمام الطلب
+              </button>
+            </div>
+          </div>
         </div>
-        <div id="home-media-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-
-    </section>
-
-    <!-- ==================== الصفحة 2: الأنواع والوسائط ==================== -->
-    <section id="page-catalog" class="page-view space-y-6">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-        <h1 class="text-2xl font-extrabold text-slate-900 mb-1">جميع أنواع الطائرات المضافة</h1>
-        <p class="text-sm text-slate-600 mb-5">السعر الأساسي: <strong id="catalog-price">73</strong> درهم • مدة التسليم: <strong id="catalog-delivery">يومين</strong></p>
-        <div id="catalog-types-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-1">معرض الصور وروابط الفيديوهات</h2>
-        <p class="text-sm text-slate-600 mb-5">الصور المرفوعة وروابط فيديوهات السوشال ميديا المضافة من صفحة المالك.</p>
-        <div id="catalog-media-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== الصفحة 3: إتمام الطلب ==================== -->
-    <section id="page-order" class="page-view">
-      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <h1 class="text-2xl font-extrabold text-slate-900 mb-1">إتمام الطلب</h1>
-        <p class="text-sm text-slate-600 mb-5">
-          مدة التسليم: <strong class="text-sky-700" id="order-delivery-label">يومين</strong> • العرض الحالي: <strong class="text-amber-700" id="order-offer-label"></strong>
-        </p>
+    <!-- ==================== الصفحة 3: إتمام الطلب والتحويل لواتساب ==================== -->
+    <section id="panel-checkout" class="tab-panel">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">نموذج إتمام الطلب والتحويل لواتساب</h1>
+          <p class="text-sm text-slate-600 mt-1">
+            أدخل بيانات الطلب ومعلومات الدومين/مفاتيح الـ IP، وسيتم تجهيز رسالة منظمة وتحويلك مباشرة إلى واتساب.
+          </p>
+        </div>
 
-        <form id="order-form" class="space-y-4">
+        <form id="order-form" class="space-y-5">
+          <!-- نوع الطائرة والكمية -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div class="sm:col-span-2">
-              <label for="order-type-select" class="block text-xs font-bold text-slate-800 mb-1">نوع الطائرة</label>
-              <select id="order-type-select" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold"></select>
+              <label for="product-select" class="block text-sm font-bold text-slate-800 mb-1.5">نوع الطائرة المختار</label>
+              <select id="product-select" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-semibold">
+                <option value="طائرة ماي كايت الجاهزة للطيران" data-price="73">طائرة ماي كايت الجاهزة للطيران (73 درهم)</option>
+                <option value="طائرة ماي كايت المفككة للتركيب (DIY)" data-price="73">طائرة ماي كايت المفككة للتركيب (DIY) (73 درهم)</option>
+              </select>
             </div>
             <div>
-              <label for="order-qty-input" class="block text-xs font-bold text-slate-800 mb-1">الكمية</label>
-              <input id="order-qty-input" type="number" min="1" max="200" value="1" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-center" required />
+              <label for="order-qty" class="block text-sm font-bold text-slate-800 mb-1.5">الكمية</label>
+              <input id="order-qty" type="number" min="1" max="25" value="1" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-center" required />
+            </div>
+          </div>
+
+          <!-- بيانات العميل والعنوان -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="customer-name" class="block text-sm font-bold text-slate-800 mb-1.5">الاسم الكامل *</label>
+              <input id="customer-name" type="text" placeholder="مثال: أسامة أبو شيخ" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+            <div>
+              <label for="child-age" class="block text-sm font-bold text-slate-800 mb-1.5">عمر الطفل / الولد (5 – 15 سنة)</label>
+              <input id="child-age" type="number" min="5" max="15" placeholder="مثال: 10" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="order-name" class="block text-xs font-bold text-slate-800 mb-1">الاسم الكامل *</label>
-              <input id="order-name" type="text" placeholder="الاسم الكامل" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+              <label for="customer-city" class="block text-sm font-bold text-slate-800 mb-1.5">المدينة / المنطقة *</label>
+              <input id="customer-city" type="text" placeholder="مثال: الشارقة - المجاز" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
             </div>
             <div>
-              <label for="order-city" class="block text-xs font-bold text-slate-800 mb-1">المدينة / المنطقة *</label>
-              <input id="order-city" type="text" placeholder="المدينة أو المنطقة" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+              <label for="customer-address" class="block text-sm font-bold text-slate-800 mb-1.5">العنوان التفصيلي *</label>
+              <input id="customer-address" type="text" placeholder="الشارع، البناية، أو تفاصيل التسليم" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
             </div>
           </div>
 
+          <!-- إضافة مفاتيح الـ IP وعنوان الويب سايت -->
+          <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-4">
+            <div class="text-sm font-extrabold text-sky-900">إعدادات العنوان ومفاتيح الـ IP للموقع (الدومين)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="website-domain" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">عنوان الويب سايت (Website / Domain)</label>
+                <input id="website-domain" type="text" value="mykite67.com" placeholder="مثال: mykite67.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono" />
+              </div>
+              <div>
+                <label for="ip-keys" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">مفاتيح الـ IP (A Records / IP Keys)</label>
+                <input id="ip-keys" type="text" value="185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm font-bold text-sky-900">
+            مدة التسليم: يومين
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+            <div class="text-sm font-extrabold text-amber-950">طلبات خاصة على الطائرة (اختياري)</div>
+            <div>
+              <label for="special-phrase" class="block text-xs font-bold text-slate-800 mb-1">عبارة مطلوبة على الطائرة</label>
+              <input id="special-phrase" type="text" placeholder="اكتب العبارة التي تريد وضعها على الطائرة" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label for="special-image" class="block text-xs font-bold text-slate-800 mb-1">صورة معينة (رابط الصورة أو وصفها)</label>
+              <input id="special-image" type="text" placeholder="ضع رابط صورة أو اكتب وصف الصورة المطلوبة" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm" />
+            </div>
+          </div>
+
+          <!-- طريقة الدفع -->
           <div>
-            <label for="order-address" class="block text-xs font-bold text-slate-800 mb-1">العنوان التفصيلي *</label>
-            <input id="order-address" type="text" placeholder="العنوان التفصيلي للتسليم خلال يومين" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            <label for="payment-method" class="block text-sm font-bold text-slate-800 mb-1.5">طريقة الدفع المفضلة</label>
+            <select id="payment-method" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold">
+              <option value="الدفع عند الاستلام / التنسيق المباشر">الدفع عند الاستلام / التنسيق المباشر</option>
+              <option value="تحويل بنكي شخصي">تحويل بنكي شخصي</option>
+              <option value="دفع عبر PayPal">دفع عبر PayPal</option>
+            </select>
           </div>
 
-          <!-- طلبات خاصة: عبارة وصورة -->
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3">
-            <div class="text-sm font-extrabold text-amber-950">طلبات خاصة على الطائرة</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="order-special-phrase" class="block text-xs font-bold text-slate-800 mb-1">عبارة مطلوبة على الطائرة</label>
-                <input id="order-special-phrase" type="text" placeholder="مثال: حلق عالياً" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
-              </div>
-              <div>
-                <label for="order-special-image" class="block text-xs font-bold text-slate-800 mb-1">صورة معينة (رابط أو وصف)</label>
-                <input id="order-special-image" type="text" placeholder="رابط صورة أو وصف الصورة المطلوبة" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
-              </div>
-            </div>
+          <!-- ملخص الإجمالي -->
+          <div class="flex items-center justify-between bg-slate-900 text-white px-5 py-4 rounded-2xl">
+            <span class="font-bold text-base">الإجمالي المستحق (73 درهم للطائرة):</span>
+            <span id="total-price" class="text-xl font-extrabold text-amber-400">73 درهم</span>
           </div>
 
-          <div class="flex items-center justify-between bg-slate-900 text-white px-5 py-3.5 rounded-2xl">
-            <span class="font-bold text-sm">الإجمالي (التسليم خلال <span id="order-summary-delivery">يومين</span>):</span>
-            <span id="order-total-amount" class="text-lg font-extrabold text-amber-400">73 درهم</span>
-          </div>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-5 rounded-xl">
-              حفظ الطلب وإرسال عبر واتساب
+          <!-- أزرار الإرسال والتحويل لواتساب -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow transition">
+              إرسال الطلب والتحويل إلى واتساب
             </button>
-            <button type="button" onclick="copyOrderText()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl border border-slate-300">
+            <button type="button" id="copy-order-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-5 rounded-xl border border-slate-300 transition">
               نسخ نص الطلب
             </button>
           </div>
-          <p id="order-feedback" class="text-xs font-bold text-emerald-700 hidden"></p>
+          <p id="copy-feedback" class="text-xs text-emerald-700 font-bold hidden">تم نسخ تفاصيل الطلب إلى الحافظة.</p>
         </form>
       </div>
     </section>
 
-    <!-- ==================== الصفحة 4: صفحة المالك ==================== -->
-    <section id="page-owner" class="page-view space-y-6">
-      <div class="bg-slate-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-2xl font-extrabold">صفحة مالك الموقع — لوحة التحكم الكاملة</h1>
-          <p class="text-xs sm:text-sm text-slate-300">
-            تحكم في السعر، وعرض المشترين، وأنواع الطائرات (حتى 7 أنواع)، والصور، وفيديوهات السوشال ميديا، وأزرار المتابعة.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="logoutOwner()" class="bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            تسجيل الخروج
-          </button>
-          <button type="button" onclick="saveOwnerSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            حفظ كل الإعدادات
-          </button>
-          <button type="button" onclick="resetOwnerSettings()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            استعادة الافتراضي
-          </button>
-        </div>
-      </div>
-      <p id="owner-feedback" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 hidden"></p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-        <!-- 1. التحكم في السعر وعرض المشترين ومدة التسليم -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-lg font-extrabold text-slate-900">1. السعر وعرض المشترين ومدة التسليم</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="owner-price" class="block text-xs font-bold text-slate-700 mb-1">سعر الطائرة (درهم)</label>
-              <input id="owner-price" type="number" min="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold" />
-            </div>
-            <div>
-              <label for="owner-delivery" class="block text-xs font-bold text-slate-700 mb-1">مدة التسليم</label>
-              <input id="owner-delivery" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="owner-buyers-limit" class="block text-xs font-bold text-slate-700 mb-1">عدد المشترين المشمولين بالعرض</label>
-              <input id="owner-buyers-limit" type="number" min="1" max="10000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold" />
-            </div>
-            <div>
-              <label for="owner-buyers-claimed" class="block text-xs font-bold text-slate-700 mb-1">عدد المشترين المستفيدين حالياً</label>
-              <input id="owner-buyers-claimed" type="number" min="0" max="10000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold" />
-            </div>
-          </div>
-
-          <div>
-            <label for="owner-offer-text" class="block text-xs font-bold text-slate-700 mb-1">نص العرض المقدم للمشترين</label>
-            <input id="owner-offer-text" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-        </div>
-
-        <!-- 2. روابط صفحات السوشال ميديا -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
-          <h2 class="text-lg font-extrabold text-slate-900">2. روابط صفحات السوشال ميديا (لأزرار المتابعة)</h2>
-          <div>
-            <label for="owner-social-fb" class="block text-xs font-bold text-slate-700 mb-1">رابط صفحة فيسبوك</label>
-            <input id="owner-social-fb" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label for="owner-social-ig" class="block text-xs font-bold text-slate-700 mb-1">رابط حساب إنستغرام</label>
-            <input id="owner-social-ig" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label for="owner-social-sc" class="block text-xs font-bold text-slate-700 mb-1">رابط حساب سناب شات</label>
-            <input id="owner-social-sc" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label for="owner-social-tt" class="block text-xs font-bold text-slate-700 mb-1">رابط حساب تيك توك</label>
-            <input id="owner-social-tt" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 3. إدارة أنواع الطائرات (حتى 7 أنواع) -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">3. إضافة وتعديل أنواع الطائرات (الحد الأقصى: 7 أنواع)</h2>
-            <p class="text-xs text-slate-600">كل نوع تضيفه يظهر كزر وبطاقة في الصفحة الرئيسية وفي قائمة الطلب.</p>
-          </div>
-          <span id="owner-types-counter" class="text-xs font-extrabold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">0 / 7</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="new-kite-name" type="text" placeholder="اسم نوع الطائرة (مثال: طائرة ليلية)" class="px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          <input id="new-kite-desc" type="text" placeholder="وصف مختصر (الارتفاع، العمر، الخامة)" class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-        </div>
-        <button type="button" onclick="addKiteType()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl">
-          + إضافة نوع طائرة
-        </button>
-
-        <div id="owner-types-list" class="space-y-2.5 pt-2"></div>
-      </div>
-
-      <!-- 4. رفع صور وروابط فيديوهات السوشال ميديا -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <h2 class="text-lg font-extrabold text-slate-900">4. رفع الصور وروابط فيديوهات السوشال ميديا</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="new-media-title" type="text" placeholder="عنوان الصورة أو الفيديو" class="px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          <select id="new-media-kind" class="px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
-            <option value="image">صورة</option>
-            <option value="video">رابط فيديو (سوشال ميديا / يوتيوب)</option>
-          </select>
-          <input id="new-media-url" type="text" placeholder="رابط الصورة أو رابط الفيديو" class="px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <label class="text-xs font-bold text-slate-700">أو ارفع ملف صورة من جهازك:</label>
-          <input id="new-media-file" type="file" accept="image/*" class="text-xs" />
-          <button type="button" onclick="addMediaEntry()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl">
-            إضافة إلى الموقع
-          </button>
-        </div>
-
-        <div id="owner-media-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
-      </div>
-
-      <!-- 5. الطلبات المسجلة اليوم -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
-        <h2 class="text-lg font-extrabold text-slate-900">5. سجل الطلبات والكميات المطلوبة</h2>
-        <div id="owner-orders-list" class="space-y-2 text-xs"></div>
-      </div>
-
-    </section>
-
   </main>
 
-  <!-- التذييل مع أزرار السوشال ميديا -->
-  <footer class="bg-white border-t border-slate-200 py-5 px-4">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-      <div>ماي كايت | mykite67.com — ارتفاع +100 متر • الأعمار 5 – 15 سنة • التسليم: يومين</div>
-      <div class="flex flex-wrap items-center gap-3 font-bold">
-        <a id="footer-fb" href="https://facebook.com" target="_blank" rel="noopener" class="hover:text-sky-600">فيسبوك</a>
-        <a id="footer-ig" href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-sky-600">إنستغرام</a>
-        <a id="footer-sc" href="https://snapchat.com" target="_blank" rel="noopener" class="hover:text-sky-600">سناب شات</a>
-        <a id="footer-tt" href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-sky-600">تيك توك</a>
-      </div>
-    </div>
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs sm:text-sm text-slate-500">
+    ماي كايت | mykite67.com — مشروع طائرات ورقية يدوية (5 – 15 سنة) • ارتفاع +100 متر
   </footer>
 
   <script>
-    const WHATSAPP_NUMBER = "971500000000";
-    const MAX_KITE_TYPES = 7;
-    const STORAGE_KEY = "mykite67_owner_state_v2";
-    const ORDERS_KEY = "mykite67_orders_v2";
+    // ضع رقم الواتساب بصيغة دولية بدون أصفار بادئة أو علامة + (مثال: 971500000000)
+    const WHATSAPP_NUMBER = "971569324613";
 
-    const DEFAULT_STATE = {
-      price: 73,
-      deliveryDays: "يومين",
-      buyersOfferLimit: 10,
-      buyersOfferClaimed: 0,
-      offerText: "عرض خاص لعدد من المشترين: أول 10 مشترين يحصلون على خصم 15% وعبارة مجانية على الطائرة",
-      social: {
-        facebook: "https://facebook.com",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        tiktok: "https://tiktok.com"
-      },
-      kiteTypes: [
-        { name: "طائرة جاهزة للطيران (+100م)", desc: "مجمّعة وجاهزة للتحليق فوراً في الأماكن المفتوحة للأعمار 5 – 15 سنة." },
-        { name: "طائرة مفككة للتركيب (DIY)", desc: "أجزاء خشبية وبلاستيكية وحبال لتركيبها يدوياً وتعلم التحليق." },
-        { name: "طائرة بطلب خاص (عبارة أو صورة)", desc: "تخصيص بعبارة أو صورة مطلوبة مع التسليم خلال يومين." }
-      ],
-      media: [
-        { title: "فيديو تعريف بطائرات ماي كايت على تيك توك", kind: "video", url: "https://tiktok.com" },
-        { title: "لقطات التحليق العالي (+100 متر)", kind: "image", url: "" }
-      ]
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          price: Number(parsed.price) || DEFAULT_STATE.price,
-          deliveryDays: parsed.deliveryDays || DEFAULT_STATE.deliveryDays,
-          buyersOfferLimit: Number(parsed.buyersOfferLimit) || DEFAULT_STATE.buyersOfferLimit,
-          buyersOfferClaimed: Number(parsed.buyersOfferClaimed) || 0,
-          offerText: parsed.offerText || DEFAULT_STATE.offerText,
-          social: Object.assign({}, DEFAULT_STATE.social, parsed.social || {}),
-          kiteTypes: Array.isArray(parsed.kiteTypes) && parsed.kiteTypes.length
-            ? parsed.kiteTypes.slice(0, MAX_KITE_TYPES)
-            : JSON.parse(JSON.stringify(DEFAULT_STATE.kiteTypes)),
-          media: Array.isArray(parsed.media) ? parsed.media : JSON.parse(JSON.stringify(DEFAULT_STATE.media))
-        };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
-    }
-
-    function persistState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loadOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function persistOrders(list) {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
-    }
-
-    function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, function (m) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    function switchTab(targetTab) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function (panel) {
+        panel.classList.remove('is-visible');
       });
-    }
 
-    function escAttr(str) {
-      return String(str || "").replace(/"/g, "&quot;");
-    }
-
-    let state = loadState();
-    const OWNER_USERNAME = "sultan1987";
-    const OWNER_PASSWORD = "Sultan@1987";
-    const OWNER_SESSION_KEY = "mykite67_owner_authenticated";
-
-    function isOwnerAuthenticated() {
-      return sessionStorage.getItem(OWNER_SESSION_KEY) === "true";
-    }
-
-    function openOwnerLogin() {
-      const modal = document.getElementById("owner-login-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("owner-login-error").classList.add("hidden");
-      document.getElementById("owner-login-user").focus();
-    }
-
-    function closeOwnerLogin() {
-      const modal = document.getElementById("owner-login-modal");
-      modal.classList.remove("flex");
-      modal.classList.add("hidden");
-    }
-
-    function logoutOwner() {
-      sessionStorage.removeItem(OWNER_SESSION_KEY);
-      openPage("home");
-    }
-
-    function openPage(pageName) {
-      if (pageName === "owner" && !isOwnerAuthenticated()) {
-        openOwnerLogin();
-        return;
+      const activePanel = document.getElementById('panel-' + targetTab);
+      if (activePanel) {
+        activePanel.classList.add('is-visible');
       }
-      document.querySelectorAll(".page-view").forEach(function (el) {
-        el.classList.remove("is-active");
-      });
-      const target = document.getElementById("page-" + pageName);
-      if (target) target.classList.add("is-active");
 
-      document.querySelectorAll("[data-page-btn]").forEach(function (btn) {
-        const active = btn.getAttribute("data-page-btn") === pageName;
-        if (pageName === "owner" && active) {
-          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950";
-        } else if (active) {
-          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white";
-        } else if (btn.getAttribute("data-page-btn") === "owner") {
-          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800";
+      const navButtons = document.querySelectorAll('[data-nav-btn]');
+      navButtons.forEach(function (btn) {
+        const isCurrent = btn.getAttribute('data-nav-btn') === targetTab;
+        if (isCurrent) {
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+          btn.classList.add('bg-sky-600', 'text-white');
         } else {
-          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+          btn.classList.remove('bg-sky-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
         }
       });
 
-      try { window.scrollTo(0, 0); } catch (e) {}
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
     }
 
-    function chooseKiteAndOrder(typeName) {
-      const selectEl = document.getElementById("order-type-select");
-      if (selectEl) selectEl.value = typeName;
-      updateOrderTotal();
-      openPage("order");
-    }
+    function selectProduct(productName, price, qtyInputId) {
+      const qtyInput = document.getElementById(qtyInputId);
+      const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : '1', 10) || 1);
+      const selectEl = document.getElementById('product-select');
 
-    function renderAll() {
-      const remainingBuyers = Math.max(0, state.buyersOfferLimit - state.buyersOfferClaimed);
-      const offerSummary = `${state.offerText} (المتبقي: ${remainingBuyers} من ${state.buyersOfferLimit} مشترين)`;
-
-      document.getElementById("header-meta").textContent =
-        `ارتفاع +100 متر • الأعمار 5 – 15 سنة • التسليم: ${state.deliveryDays}`;
-      document.getElementById("home-delivery-pill").textContent = `مدة التسليم: ${state.deliveryDays}`;
-      document.getElementById("home-offer-pill").textContent = offerSummary;
-      document.getElementById("home-price-text").textContent = state.price;
-      document.getElementById("catalog-price").textContent = state.price;
-      document.getElementById("catalog-delivery").textContent = state.deliveryDays;
-      document.getElementById("order-delivery-label").textContent = state.deliveryDays;
-      document.getElementById("order-summary-delivery").textContent = state.deliveryDays;
-      document.getElementById("order-offer-label").textContent = offerSummary;
-      document.getElementById("active-types-count").textContent = state.kiteTypes.length;
-      document.getElementById("owner-types-counter").textContent = `${state.kiteTypes.length} / ${MAX_KITE_TYPES}`;
-
-      // روابط السوشال ميديا
-      const linkPairs = [
-        ["social-btn-facebook", state.social.facebook],
-        ["social-btn-instagram", state.social.instagram],
-        ["social-btn-snapchat", state.social.snapchat],
-        ["social-btn-tiktok", state.social.tiktok],
-        ["footer-fb", state.social.facebook],
-        ["footer-ig", state.social.instagram],
-        ["footer-sc", state.social.snapchat],
-        ["footer-tt", state.social.tiktok]
-      ];
-      linkPairs.forEach(function (pair) {
-        const el = document.getElementById(pair[0]);
-        if (el) el.href = pair[1] || "#";
-      });
-
-      // أزرار التحديد السريعة وبطاقات الأنواع في الرئيسية والكتالوج وقائمة الطلب
-      const quickBtnsEl = document.getElementById("home-quick-type-buttons");
-      const homeTypesEl = document.getElementById("home-types-grid");
-      const catalogTypesEl = document.getElementById("catalog-types-grid");
-      const selectEl = document.getElementById("order-type-select");
-      const prevSelected = selectEl.value;
-
-      quickBtnsEl.innerHTML = "";
-      homeTypesEl.innerHTML = "";
-      catalogTypesEl.innerHTML = "";
-      selectEl.innerHTML = "";
-
-      state.kiteTypes.forEach(function (kt, index) {
-        // زر تحديد سريع في الصفحة الرئيسية
-        const qBtn = document.createElement("button");
-        qBtn.type = "button";
-        qBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition";
-        qBtn.textContent = `${index + 1}. ${kt.name} — اطلب (${state.price} درهم)`;
-        qBtn.onclick = function () { chooseKiteAndOrder(kt.name); };
-        quickBtnsEl.appendChild(qBtn);
-
-        // بطاقة في الصفحة الرئيسية
-        const hCard = document.createElement("div");
-        hCard.className = "border border-slate-200 rounded-2xl p-4 bg-slate-50 flex flex-col justify-between";
-        hCard.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-xs font-extrabold text-sky-700">نوع #${index + 1}</span>
-              <span class="text-xs font-extrabold text-slate-900">${state.price} درهم</span>
-            </div>
-            <h3 class="font-extrabold text-slate-900 text-base mb-1">${esc(kt.name)}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">${esc(kt.desc)}</p>
-          </div>
-          <button type="button" class="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
-            تحديد وطلب هذا النوع
-          </button>
-        `;
-        hCard.querySelector("button").onclick = function () { chooseKiteAndOrder(kt.name); };
-        homeTypesEl.appendChild(hCard);
-
-        // بطاقة في صفحة الكتالوج
-        const cCard = document.createElement("div");
-        cCard.className = "border border-slate-200 rounded-2xl p-5 bg-slate-50 flex flex-col justify-between";
-        cCard.innerHTML = `
-          <div>
-            <div class="font-extrabold text-slate-900 text-base mb-1">${esc(kt.name)}</div>
-            <p class="text-xs text-slate-600 mb-3">${esc(kt.desc)}</p>
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold text-sky-700">${state.price} درهم • ${esc(state.deliveryDays)}</span>
-            <button type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-              اطلب الآن
-            </button>
-          </div>
-        `;
-        cCard.querySelector("button").onclick = function () { chooseKiteAndOrder(kt.name); };
-        catalogTypesEl.appendChild(cCard);
-
-        // خيار في قائمة نموذج الطلب
-        const opt = document.createElement("option");
-        opt.value = kt.name;
-        opt.textContent = `${kt.name} (${state.price} درهم)`;
-        selectEl.appendChild(opt);
-      });
-
-      if (prevSelected && state.kiteTypes.some(function (k) { return k.name === prevSelected; })) {
-        selectEl.value = prevSelected;
+      if (selectEl) {
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === productName) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
       }
 
-      // معرض الصور وفيديوهات السوشال ميديا
-      const homeMediaEl = document.getElementById("home-media-preview");
-      const catalogMediaEl = document.getElementById("catalog-media-grid");
-      homeMediaEl.innerHTML = "";
-      catalogMediaEl.innerHTML = "";
-
-      state.media.forEach(function (item) {
-        const cardHtml = buildMediaCardHtml(item);
-        const d1 = document.createElement("div");
-        d1.innerHTML = cardHtml;
-        homeMediaEl.appendChild(d1.firstElementChild);
-
-        const d2 = document.createElement("div");
-        d2.innerHTML = cardHtml;
-        catalogMediaEl.appendChild(d2.firstElementChild);
-      });
-
-      // تعبئة حقول صفحة المالك
-      document.getElementById("owner-price").value = state.price;
-      document.getElementById("owner-delivery").value = state.deliveryDays;
-      document.getElementById("owner-buyers-limit").value = state.buyersOfferLimit;
-      document.getElementById("owner-buyers-claimed").value = state.buyersOfferClaimed;
-      document.getElementById("owner-offer-text").value = state.offerText;
-      document.getElementById("owner-social-fb").value = state.social.facebook;
-      document.getElementById("owner-social-ig").value = state.social.instagram;
-      document.getElementById("owner-social-sc").value = state.social.snapchat;
-      document.getElementById("owner-social-tt").value = state.social.tiktok;
-
-      renderOwnerLists();
-      updateOrderTotal();
-    }
-
-    function buildMediaCardHtml(item) {
-      const isVideo = item.kind === "video";
-      let visual = "";
-      if (!isVideo && item.url) {
-        visual = `<img src="${escAttr(item.url)}" alt="${escAttr(item.title)}" class="w-full h-36 object-cover rounded-xl bg-slate-200 mb-2.5" />`;
-      } else if (isVideo && item.url) {
-        visual = `
-          <div class="w-full h-36 rounded-xl bg-slate-900 text-white flex flex-col items-center justify-center p-3 mb-2.5 text-center">
-            <span class="text-xs font-extrabold text-amber-400 mb-1">فيديو سوشال ميديا</span>
-            <a href="${escAttr(item.url)}" target="_blank" rel="noopener" class="text-xs underline text-sky-300 break-all">فتح رابط الفيديو</a>
-          </div>
-        `;
-      } else {
-        visual = `
-          <div class="w-full h-36 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 flex items-center justify-center p-3 mb-2.5 text-xs font-bold text-center">
-            ${isVideo ? "رابط فيديو سوشال ميديا" : "صورة طائرة ورقية"}
-          </div>
-        `;
-      }
-      return `
-        <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50">
-          ${visual}
-          <div class="font-bold text-xs sm:text-sm text-slate-900">${esc(item.title)}</div>
-        </div>
-      `;
-    }
-
-    function renderOwnerLists() {
-      const typesListEl = document.getElementById("owner-types-list");
-      typesListEl.innerHTML = "";
-      state.kiteTypes.forEach(function (kt, idx) {
-        const row = document.createElement("div");
-        row.className = "flex flex-wrap items-center justify-between gap-2 border border-slate-200 rounded-xl p-3 bg-slate-50";
-        row.innerHTML = `
-          <div>
-            <div class="font-bold text-sm text-slate-900">${idx + 1}. ${esc(kt.name)}</div>
-            <div class="text-xs text-slate-600">${esc(kt.desc)}</div>
-          </div>
-          <button type="button" class="text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg border border-rose-200">
-            حذف
-          </button>
-        `;
-        row.querySelector("button").onclick = function () {
-          state.kiteTypes.splice(idx, 1);
-          persistState();
-          renderAll();
-        };
-        typesListEl.appendChild(row);
-      });
-
-      const mediaListEl = document.getElementById("owner-media-list");
-      mediaListEl.innerHTML = "";
-      state.media.forEach(function (item, idx) {
-        const box = document.createElement("div");
-        box.className = "border border-slate-200 rounded-xl p-3 bg-slate-50 flex items-center justify-between gap-2";
-        box.innerHTML = `
-          <div class="truncate">
-            <div class="font-bold text-xs text-slate-900 truncate">${esc(item.title)}</div>
-            <div class="text-[11px] text-slate-500">${item.kind === "video" ? "فيديو" : "صورة"}</div>
-          </div>
-          <button type="button" class="text-xs font-bold text-rose-700 hover:underline shrink-0">حذف</button>
-        `;
-        box.querySelector("button").onclick = function () {
-          state.media.splice(idx, 1);
-          persistState();
-          renderAll();
-        };
-        mediaListEl.appendChild(box);
-      });
-
-      const orders = loadOrders();
-      const ordersEl = document.getElementById("owner-orders-list");
-      if (!orders.length) {
-        ordersEl.innerHTML = `<div class="text-slate-500">لا توجد طلبات مسجلة بعد.</div>`;
-        return;
-      }
-      ordersEl.innerHTML = "";
-      orders.slice().reverse().forEach(function (o) {
-        const div = document.createElement("div");
-        div.className = "border border-slate-200 rounded-xl p-3 bg-slate-50";
-        div.innerHTML = `
-          <div class="font-bold text-slate-900">${esc(o.name)} — ${esc(o.typeName)} (الكمية: ${esc(o.qty)}) • ${esc(o.total)} درهم</div>
-          <div class="text-slate-600">المدينة: ${esc(o.city)} • العنوان: ${esc(o.address)} • التسليم: ${esc(o.deliveryDays)}</div>
-          <div class="text-amber-900">عبارة خاصة: ${esc(o.phrase || "لا يوجد")} • صورة خاصة: ${esc(o.image || "لا يوجد")}</div>
-        `;
-        ordersEl.appendChild(div);
-      });
-    }
-
-    function addKiteType() {
-      if (state.kiteTypes.length >= MAX_KITE_TYPES) {
-        showOwnerMessage(`الحد الأقصى هو ${MAX_KITE_TYPES} أنواع من الطائرات.`);
-        return;
-      }
-      const nameInput = document.getElementById("new-kite-name");
-      const descInput = document.getElementById("new-kite-desc");
-      const name = nameInput.value.trim();
-      const desc = descInput.value.trim() || "طائرة ورقية ماي كايت للأعمار 5 – 15 سنة بارتفاع +100 متر.";
-      if (!name) return;
-
-      state.kiteTypes.push({ name: name, desc: desc });
-      nameInput.value = "";
-      descInput.value = "";
-      persistState();
-      renderAll();
-      showOwnerMessage("تمت إضافة نوع الطائرة بنجاح.");
-    }
-
-    function addMediaEntry() {
-      const title = document.getElementById("new-media-title").value.trim() || "عنصر وسائط جديد";
-      const kind = document.getElementById("new-media-kind").value;
-      const urlInput = document.getElementById("new-media-url").value.trim();
-      const fileInput = document.getElementById("new-media-file");
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          state.media.push({ title: title, kind: "image", url: ev.target.result });
-          document.getElementById("new-media-title").value = "";
-          document.getElementById("new-media-url").value = "";
-          fileInput.value = "";
-          persistState();
-          renderAll();
-          showOwnerMessage("تمت إضافة الصورة المرفوعة بنجاح.");
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-        return;
+      const orderQtyEl = document.getElementById('order-qty');
+      if (orderQtyEl) {
+        orderQtyEl.value = qty;
       }
 
-      state.media.push({ title: title, kind: kind, url: urlInput });
-      document.getElementById("new-media-title").value = "";
-      document.getElementById("new-media-url").value = "";
-      persistState();
-      renderAll();
-      showOwnerMessage("تمت إضافة العنصر بنجاح.");
+      updateTotal();
+      switchTab('checkout');
     }
 
-    function saveOwnerSettings() {
-      state.price = Math.max(1, Number(document.getElementById("owner-price").value) || 73);
-      state.deliveryDays = document.getElementById("owner-delivery").value.trim() || "يومين";
-      state.buyersOfferLimit = Math.max(1, Number(document.getElementById("owner-buyers-limit").value) || 10);
-      state.buyersOfferClaimed = Math.max(0, Number(document.getElementById("owner-buyers-claimed").value) || 0);
-      state.offerText = document.getElementById("owner-offer-text").value.trim() || DEFAULT_STATE.offerText;
+    function updateTotal() {
+      const selectEl = document.getElementById('product-select');
+      const qtyEl = document.getElementById('order-qty');
+      const badgeEl = document.getElementById('cart-badge');
+      const totalEl = document.getElementById('total-price');
 
-      state.social.facebook = document.getElementById("owner-social-fb").value.trim() || state.social.facebook;
-      state.social.instagram = document.getElementById("owner-social-ig").value.trim() || state.social.instagram;
-      state.social.snapchat = document.getElementById("owner-social-sc").value.trim() || state.social.snapchat;
-      state.social.tiktok = document.getElementById("owner-social-tt").value.trim() || state.social.tiktok;
-      persistState();
-      renderAll();
-      showOwnerMessage("تم حفظ جميع إعدادات المالك بنجاح.");
+      const unitPrice = selectEl
+        ? (parseInt(selectEl.options[selectEl.selectedIndex].getAttribute('data-price'), 10) || 73)
+        : 73;
+      const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : '1', 10) || 1);
+
+      if (badgeEl) badgeEl.textContent = qty;
+      if (totalEl) totalEl.textContent = (unitPrice * qty) + " درهم";
     }
 
-    function resetOwnerSettings() {
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      persistState();
-      renderAll();
-      showOwnerMessage("تمت استعادة الإعدادات الافتراضية.");
-    }
-
-    function showOwnerMessage(message) {
-      const el = document.getElementById("owner-feedback");
-      el.textContent = message;
-      el.classList.remove("hidden");
-      window.clearTimeout(showOwnerMessage.timer);
-      showOwnerMessage.timer = window.setTimeout(function () {
-        el.classList.add("hidden");
-      }, 3500);
-    }
-
-    function updateOrderTotal() {
-      const qty = Math.max(1, Number(document.getElementById("order-qty-input").value) || 1);
-      const total = state.price * qty;
-      document.getElementById("order-total-amount").textContent = `${total} درهم`;
-      document.getElementById("nav-qty-badge").textContent = qty;
-    }
-
-    function buildOrderText() {
-      const typeName = document.getElementById("order-type-select").value || "غير محدد";
-      const qty = Math.max(1, Number(document.getElementById("order-qty-input").value) || 1);
-      const name = document.getElementById("order-name").value.trim();
-      const city = document.getElementById("order-city").value.trim();
-      const address = document.getElementById("order-address").value.trim();
-      const phrase = document.getElementById("order-special-phrase").value.trim() || "لا يوجد";
-      const image = document.getElementById("order-special-image").value.trim() || "لا يوجد";
-      const total = state.price * qty;
+    function buildOrderMessage() {
+      const product = document.getElementById('product-select').value;
+      const qty = Math.max(1, parseInt(document.getElementById('order-qty').value, 10) || 1);
+      const total = qty * 73;
+      const name = document.getElementById('customer-name').value.trim();
+      const age = document.getElementById('child-age').value.trim() || "غير محدد";
+      const city = document.getElementById('customer-city').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const domain = document.getElementById('website-domain').value.trim() || "mykite67.com";
+      const ipKeys = document.getElementById('ip-keys').value.trim() || "غير محدد";
+      const payment = document.getElementById('payment-method').value;
+      const deliveryTime = "يومين";
+      const specialPhrase = document.getElementById('special-phrase').value.trim() || "لا يوجد";
+      const specialImage = document.getElementById('special-image').value.trim() || "لا يوجد";
 
       return (
-        "طلب طائرة ماي كايت:\n" +
-        `النوع: ${typeName}\n` +
-        `الكمية: ${qty}\n` +
-        `الإجمالي: ${total} درهم\n` +
-        `مدة التسليم: ${state.deliveryDays}\n` +
-        `الاسم: ${name || "غير محدد"}\n` +
-        `المدينة: ${city || "غير محدد"}\n` +
-        `العنوان: ${address || "غير محدد"}\n` +
-        `عبارة خاصة: ${phrase}\n` +
-        `صورة خاصة: ${image}`
+        "مرحباً، أود طلب طائرة من *ماي كايت (mykite67.com)*:\n" +
+        "• النوع: " + product + "\n" +
+        "• الكمية: " + qty + "\n" +
+        "• الإجمالي: " + total + " درهم\n" +
+        "• مدة التسليم: " + deliveryTime + "\n" +
+        "• عبارة خاصة على الطائرة: " + specialPhrase + "\n" +
+        "• صورة خاصة: " + specialImage + "\n" +
+        "• الاسم: " + name + "\n" +
+        "• عمر الطفل: " + age + "\n" +
+        "• المدينة/المنطقة: " + city + "\n" +
+        "• العنوان: " + address + "\n" +
+        "• طريقة الدفع: " + payment + "\n" +
+        "• الويب سايت: " + domain + "\n" +
+        "• مفاتيح الـ IP: " + ipKeys
       );
     }
 
-    function copyOrderText() {
-      const feedback = document.getElementById("order-feedback");
-      const text = buildOrderText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          feedback.textContent = "تم نسخ نص الطلب.";
-          feedback.classList.remove("hidden");
-        }).catch(function () {
-          fallbackCopy(text, feedback);
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.js-nav-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const tab = trigger.getAttribute('data-tab');
+          if (tab) {
+            switchTab(tab);
+          }
         });
-      } else {
-        fallbackCopy(text, feedback);
-      }
-    }
-
-    function fallbackCopy(text, feedback) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        feedback.textContent = "تم نسخ نص الطلب.";
-        feedback.classList.remove("hidden");
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      renderAll();
-      openPage("home");
-
-      document.getElementById("owner-login-form").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const username = document.getElementById("owner-login-user").value.trim();
-        const password = document.getElementById("owner-login-password").value;
-        if (username === OWNER_USERNAME && password === OWNER_PASSWORD) {
-          sessionStorage.setItem(OWNER_SESSION_KEY, "true");
-          closeOwnerLogin();
-          document.getElementById("owner-login-form").reset();
-          openPage("owner");
-        } else {
-          document.getElementById("owner-login-error").classList.remove("hidden");
-        }
       });
 
-      document.getElementById("order-qty-input").addEventListener("input", updateOrderTotal);
-      document.getElementById("order-form").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const name = document.getElementById("order-name").value.trim();
-        const city = document.getElementById("order-city").value.trim();
-        const address = document.getElementById("order-address").value.trim();
-        if (!name || !city || !address) return;
+      const productSelect = document.getElementById('product-select');
+      const orderQty = document.getElementById('order-qty');
+      if (productSelect) productSelect.addEventListener('change', updateTotal);
+      if (orderQty) orderQty.addEventListener('input', updateTotal);
 
-        const typeName = document.getElementById("order-type-select").value || "غير محدد";
-        const qty = Math.max(1, Number(document.getElementById("order-qty-input").value) || 1);
-        const total = state.price * qty;
-        const order = {
-          name: name,
-          city: city,
-          address: address,
-          typeName: typeName,
-          qty: qty,
-          total: total,
-          deliveryDays: state.deliveryDays,
-          phrase: document.getElementById("order-special-phrase").value.trim(),
-          image: document.getElementById("order-special-image").value.trim()
-        };
-        const orders = loadOrders();
-        orders.push(order);
-        persistOrders(orders);
-        renderOwnerLists();
+      const orderForm = document.getElementById('order-form');
+      if (orderForm) {
+        orderForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const message = buildOrderMessage();
+          const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+          window.open(url, '_blank');
+        });
+      }
 
-        const feedback = document.getElementById("order-feedback");
-        feedback.textContent = "تم حفظ الطلب وسيتم فتح واتساب لإرساله.";
-        feedback.classList.remove("hidden");
-
-        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildOrderText());
-        window.open(url, "_blank");
-        state.buyersOfferClaimed = Math.min(state.buyersOfferLimit, state.buyersOfferClaimed + qty);
-        persistState();
-        renderAll();
-      });
+      const copyBtn = document.getElementById('copy-order-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const message = buildOrderMessage();
+          const feedback = document.getElementById('copy-feedback');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(message).then(function () {
+              if (feedback) {
+                feedback.classList.remove('hidden');
+                setTimeout(function () { feedback.classList.add('hidden'); }, 3000);
+              }
+            });
+          }
+        });
+      }
     });
   </script>
 </body>
