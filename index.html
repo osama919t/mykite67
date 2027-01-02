@@ -223,7 +223,7 @@
         <div class="border-b border-slate-100 pb-4 mb-6">
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">نموذج إتمام الطلب والتحويل لواتساب</h1>
           <p class="text-sm text-slate-600 mt-1">
-            أدخل بيانات الطلب، وسيتم تجهيز رسالة منظمة وتحويلك مباشرة إلى واتساب.
+            أدخل بيانات الطلب ومعلومات الدومين/مفاتيح الـ IP، وسيتم تجهيز رسالة منظمة وتحويلك مباشرة إلى واتساب.
           </p>
         </div>
 
@@ -244,10 +244,14 @@
           </div>
 
           <!-- بيانات العميل والعنوان -->
-          <div class="grid grid-cols-1 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="customer-name" class="block text-sm font-bold text-slate-800 mb-1.5">الاسم الكامل *</label>
               <input id="customer-name" type="text" placeholder="مثال: أسامة أبو شيخ" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+            <div>
+              <label for="child-age" class="block text-sm font-bold text-slate-800 mb-1.5">عمر الطفل / الولد (5 – 15 سنة)</label>
+              <input id="child-age" type="number" min="5" max="15" placeholder="مثال: 10" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" />
             </div>
           </div>
 
@@ -259,6 +263,37 @@
             <div>
               <label for="customer-address" class="block text-sm font-bold text-slate-800 mb-1.5">العنوان التفصيلي *</label>
               <input id="customer-address" type="text" placeholder="الشارع، البناية، أو تفاصيل التسليم" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm" required />
+            </div>
+          </div>
+
+          <!-- إضافة مفاتيح الـ IP وعنوان الويب سايت -->
+          <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-4">
+            <div class="text-sm font-extrabold text-sky-900">إعدادات العنوان ومفاتيح الـ IP للموقع (الدومين)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="website-domain" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">عنوان الويب سايت (Website / Domain)</label>
+                <input id="website-domain" type="text" value="mykite67.com" placeholder="مثال: mykite67.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono" />
+              </div>
+              <div>
+                <label for="ip-keys" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">مفاتيح الـ IP (A Records / IP Keys)</label>
+                <input id="ip-keys" type="text" value="185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm font-bold text-sky-900">
+            مدة التسليم: يومين
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+            <div class="text-sm font-extrabold text-amber-950">طلبات خاصة على الطائرة (اختياري)</div>
+            <div>
+              <label for="special-phrase" class="block text-xs font-bold text-slate-800 mb-1">عبارة مطلوبة على الطائرة</label>
+              <input id="special-phrase" type="text" placeholder="اكتب العبارة التي تريد وضعها على الطائرة" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label for="special-image" class="block text-xs font-bold text-slate-800 mb-1">صورة معينة (رابط الصورة أو وصفها)</label>
+              <input id="special-image" type="text" placeholder="ضع رابط صورة أو اكتب وصف الصورة المطلوبة" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
           </div>
 
@@ -373,19 +408,31 @@
       const qty = Math.max(1, parseInt(document.getElementById('order-qty').value, 10) || 1);
       const total = qty * 73;
       const name = document.getElementById('customer-name').value.trim();
+      const age = document.getElementById('child-age').value.trim() || "غير محدد";
       const city = document.getElementById('customer-city').value.trim();
       const address = document.getElementById('customer-address').value.trim();
+      const domain = document.getElementById('website-domain').value.trim() || "mykite67.com";
+      const ipKeys = document.getElementById('ip-keys').value.trim() || "غير محدد";
       const payment = document.getElementById('payment-method').value;
+      const deliveryTime = "يومين";
+      const specialPhrase = document.getElementById('special-phrase').value.trim() || "لا يوجد";
+      const specialImage = document.getElementById('special-image').value.trim() || "لا يوجد";
 
       return (
         "مرحباً، أود طلب طائرة من *ماي كايت (mykite67.com)*:\n" +
         "• النوع: " + product + "\n" +
         "• الكمية: " + qty + "\n" +
         "• الإجمالي: " + total + " درهم\n" +
+        "• مدة التسليم: " + deliveryTime + "\n" +
+        "• عبارة خاصة على الطائرة: " + specialPhrase + "\n" +
+        "• صورة خاصة: " + specialImage + "\n" +
         "• الاسم: " + name + "\n" +
+        "• عمر الطفل: " + age + "\n" +
         "• المدينة/المنطقة: " + city + "\n" +
         "• العنوان: " + address + "\n" +
-        "• طريقة الدفع: " + payment + "\n"
+        "• طريقة الدفع: " + payment + "\n" +
+        "• الويب سايت: " + domain + "\n" +
+        "• مفاتيح الـ IP: " + ipKeys
       );
     }
 
@@ -410,7 +457,7 @@
           event.preventDefault();
           const message = buildOrderMessage();
           const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-          window.open(url, '_blank', 'noopener,noreferrer');
+          window.open(url, '_blank');
         });
       }
 
@@ -433,4 +480,3 @@
   </script>
 </body>
 </html>
-
